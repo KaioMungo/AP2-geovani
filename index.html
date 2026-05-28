@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>GeekStore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+        :root {
+            --bg: #09090b;
+            --surface: #111115;
+            --card: #18181d;
+            --border: rgba(255,255,255,0.07);
+            --border-focus: #6ee7b7;
+            --text: #f4f4f5;
+            --muted: #71717a;
+            --accent: #6ee7b7;
+            --accent-dim: rgba(110,231,183,0.12);
+            --danger: #f87171;
+            --danger-dim: rgba(248,113,113,0.1);
+            --info: #60a5fa;
+            --radius: 10px;
+        }
+ 
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            padding: 24px;
+        }
+ 
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 40% at 20% 10%, rgba(110,231,183,0.05) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 30% at 80% 90%, rgba(96,165,250,0.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+ 
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 36px 32px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+        }
+ 
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 60%; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.5;
+            border-radius: 99px;
+        }
+ 
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+ 
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+ 
+        .logo::before, .logo::after {
+            content: '';
+            width: 24px; height: 1px;
+            background: var(--accent);
+            opacity: 0.4;
+        }
+ 
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: -0.3px;
+        }
+ 
+        .header p {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+ 
+        .field {
+            margin-bottom: 16px;
+        }
+ 
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+ 
+        .input-wrap {
+            position: relative;
+        }
+ 
+        .input-icon {
+            position: absolute;
+            left: 12px; top: 50%; transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 15px;
+            pointer-events: none;
+        }
+ 
+        input {
+            width: 100%;
+            padding: 11px 12px 11px 36px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+ 
+        input::placeholder { color: #3f3f47; }
+ 
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-dim);
+        }
+ 
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 20px 0;
+        }
+ 
+        #btn-comprar {
+            width: 100%;
+            padding: 13px;
+            background: var(--accent);
+            border: none;
+            border-radius: var(--radius);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #052e16;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.15s;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            letter-spacing: 0.01em;
+        }
+ 
+        #btn-comprar:hover { opacity: 0.88; }
+        #btn-comprar:active { transform: scale(0.98); }
+ 
+        #btn-comprar .btn-arrow {
+            font-size: 16px;
+            transition: transform 0.2s;
+        }
+ 
+        #btn-comprar:hover .btn-arrow { transform: translateX(3px); }
+ 
+        #mensagem {
+            margin-top: 18px;
+            padding: 11px 14px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            font-weight: 500;
+            text-align: center;
+            min-height: 0;
+            display: none;
+        }
+ 
+        #mensagem.show { display: block; }
+ 
+        #mensagem.success {
+            background: var(--accent-dim);
+            border: 1px solid rgba(110,231,183,0.25);
+            color: var(--accent);
+        }
+ 
+        #mensagem.error {
+            background: var(--danger-dim);
+            border: 1px solid rgba(248,113,113,0.2);
+            color: var(--danger);
+        }
+ 
+        #mensagem.loading {
+            background: rgba(96,165,250,0.08);
+            border: 1px solid rgba(96,165,250,0.15);
+            color: var(--info);
+        }
+ 
+        .spinner {
+            display: inline-block;
+            width: 12px; height: 12px;
+            border: 2px solid rgba(96,165,250,0.3);
+            border-top-color: var(--info);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            vertical-align: -2px;
+            margin-right: 6px;
+        }
+ 
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="logo">GeekStore</div>
+            <h1>Finalizar Compra</h1>
+            <p>Preencha os dados abaixo para continuar</p>
+        </div>
+ 
+        <div class="field">
+            <label for="input-produto">Produto</label>
+            <div class="input-wrap">
+                <span class="input-icon">📦</span>
+                <input type="text" id="input-produto" placeholder="Ex: teclado mecânico">
+            </div>
+        </div>
+ 
+        <div class="field">
+            <label for="input-cartao">Número do cartão</label>
+            <div class="input-wrap">
+                <span class="input-icon">💳</span>
+                <input type="text" id="input-cartao" placeholder="0000 0000 0000 0000" maxlength="19">
+            </div>
+        </div>
+ 
+        <div class="divider"></div>
+ 
+        <div class="field">
+            <label for="input-cupom">Cupom de desconto <span style="color:#3f3f47; font-size:11px; text-transform:none; letter-spacing:0;">(opcional)</span></label>
+            <div class="input-wrap">
+                <span class="input-icon">🏷️</span>
+                <input type="text" id="input-cupom" placeholder="Ex: GEEK20" style="text-transform: uppercase;">
+            </div>
+        </div>
+ 
+        <button id="btn-comprar" onclick="fazerCompra()">
+            Comprar agora
+            <span class="btn-arrow">→</span>
+        </button>
+ 
+        <div id="mensagem"></div>
+    </div>
+ 
+    <script>
+        document.getElementById('input-cartao').addEventListener('input', function(e) {
+            let v = e.target.value.replace(/\D/g, '').substring(0, 16);
+            e.target.value = v.replace(/(.{4})/g, '$1 ').trim();
+        });
+ 
+        document.getElementById('input-cupom').addEventListener('input', function(e) {
+            e.target.value = e.target.value.toUpperCase();
+        });
+ 
+        async function fazerCompra() {
+            const produto = document.getElementById('input-produto').value;
+            const cartao = document.getElementById('input-cartao').value;
+            const cupom = document.getElementById('input-cupom').value;
+            const msgDiv = document.getElementById('mensagem');
+ 
+            msgDiv.className = 'show loading';
+            msgDiv.innerHTML = '<span class="spinner"></span>Processando pagamento…';
+ 
+            setTimeout(async () => {
+                try {
+                    const response = await fetch('/api/comprar', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({produto: produto, cartao: cartao, cupom: cupom})
+                    });
+ 
+                    if (response.ok) {
+                        const data = await response.json();
+                        msgDiv.className = 'show success';
+                        msgDiv.innerHTML = `✓ Compra aprovada! Valor pago: R$ ${data.valor_pago.toFixed(2)}`;
+                    } else {
+                        const errorData = await response.json();
+                        msgDiv.className = 'show error';
+                        msgDiv.innerHTML = '✕ ' + errorData.detail;
+                    }
+                } catch (error) {
+                    msgDiv.className = 'show error';
+                    msgDiv.innerHTML = '✕ Erro na conexão com o servidor.';
+                }
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

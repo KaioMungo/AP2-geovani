@@ -1,0 +1,189 @@
+# GeekStore - ATS AP2 Projeto Final
+
+Projeto desenvolvido para a disciplina de ATS/AP2 com foco em Qualidade de Software, testes automatizados e Integração Contínua (CI).
+
+---
+
+# Objetivo do Projeto
+
+O sistema GeekStore é uma aplicação web de e-commerce desenvolvida com:
+
+- FastAPI
+- SQLite
+- Selenium
+- Pytest
+- Tavern
+- Pytest-BDD
+- GitHub Actions
+
+O objetivo foi implementar uma suíte completa de testes automatizados garantindo:
+
+- Cobertura mínima de 90%
+- Testes Unitários
+- Testes de Integração
+- Testes de API
+- Testes End-to-End (E2E)
+- Testes BDD
+- Testes de Contrato
+- Pipeline CI automatizada
+
+---
+
+# Estrutura do Projeto
+
+```txt
+AP2.PY/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── features/
+│   └── comprar_produto.feature
+│
+├── tests/
+│   ├── tavern/
+│   │   └── test_produtos.tavern.yaml
+│   │
+│   ├── conftest.py
+│   ├── test_api.py
+│   ├── test_bdd.py
+│   ├── test_e2e.py
+│   ├── test_integration_db.py
+│   └── test_unit.py
+│
+├── index.html
+├── main.py
+├── pytest.ini
+├── requirements.txt
+└── README.md
+```
+
+---
+
+# Como configurar o ambiente local
+
+## 1. Criar o ambiente virtual
+
+```bash
+python -m venv venv
+```
+
+---
+
+## 2. Ativar o ambiente virtual
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+### Linux/Mac
+
+```bash
+source venv/bin/activate
+```
+
+---
+
+## 3. Instalar as dependências
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# Como executar a aplicação
+
+```bash
+uvicorn main:app --reload
+```
+
+---
+
+# Endpoints
+
+## Frontend
+
+```txt
+http://127.0.0.1:8000
+```
+
+## Swagger/OpenAPI
+
+```txt
+http://127.0.0.1:8000/docs
+```
+
+---
+
+# Como executar os testes
+
+Com a aplicação rodando em um terminal, abra outro terminal e execute:
+
+## Rodar todos os testes
+
+```bash
+pytest
+```
+
+---
+
+## Rodar testes com cobertura
+
+```bash
+pytest --cov=. --cov-fail-under=90
+```
+
+---
+
+# Cobertura Atual
+
+✅ Cobertura total: 95%+
+
+---
+
+# Tecnologias Utilizadas
+
+- Python
+- FastAPI
+- SQLite
+- Pytest
+- Pytest-Cov
+- Pytest-BDD
+- Tavern
+- Selenium
+- GitHub Actions
+
+---
+
+# Funcionalidades Testadas
+
+- Listagem de produtos
+- Compra de produtos
+- Aplicação de cupom
+- Validação de estoque
+- Mock de gateway de pagamento
+- Integração com banco SQLite
+- Fluxo E2E com Selenium
+- Contrato da API
+- Fluxo BDD em Gherkin
+
+---
+
+# Pipeline CI
+
+O projeto possui pipeline automatizada utilizando GitHub Actions para:
+
+- Instalar dependências
+- Inicializar a aplicação
+- Executar todos os testes
+- Validar cobertura mínima de 90%
+
+---
+
+# Autor
+
+Projeto desenvolvido para fins acadêmicos - ATS AP2.
